@@ -13,8 +13,16 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
-  id    Int     @id @default(autoincrement())
-  email String  @unique
-  name  String?
+model Candidate {
+  id          String   @id @default(uuid())
+  firstName   String
+  lastName    String
+  email       String   @unique
+  phone       String?
+  address     String?
+  education   String?
+  experience  String?
+  cvPath      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
